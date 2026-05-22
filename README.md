@@ -18,6 +18,10 @@ When clicking "Beli Premium," the application secures a payment token server-sid
 
 ---
 
+> ℹ️ **Deployment Note:** This repository is kept as a local case study and portfolio piece rather than a live production app. Because it integrates Midtrans **Sandbox Mode** (a dummy testing environment using simulated currencies for training), the checkout system is built entirely for local evaluation and security testing rather than actual public billing.
+
+---
+
 ## 🛠️ System Architecture & Data Flow
 
 The checkout module functions identically to a production-ready financial workflow, managing state synchronization across multiple detached runtime environments:
