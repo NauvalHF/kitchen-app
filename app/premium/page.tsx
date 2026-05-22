@@ -16,8 +16,7 @@ export default function PremiumHubPage() {
       </div>
     );
   }
-
-  // STATE A: Already Paid / Premium User
+ 
   if (user && isPremium) {
     return (
       <main className="max-w-xl mx-auto mt-16 p-8 bg-background border border-emerald-500/30 rounded-3xl text-center shadow-lg">
@@ -50,8 +49,7 @@ export default function PremiumHubPage() {
       </main>
     );
   }
-
-  // STATE B: Guest or Regular User -> Execute Real Midtrans Popup
+ 
   const handlePaymentAction = async () => {
     if (!user) {
       router.push("/login?redirectTo=/premium");
@@ -60,8 +58,7 @@ export default function PremiumHubPage() {
 
     setPaymentLoading(true);
 
-    try {
-      // 1. Fetch transaction token from our secure server route
+    try { 
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -74,9 +71,7 @@ export default function PremiumHubPage() {
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal memproses pembayaran");
-
-      // 2. Trigger the Midtrans Snap UI overlay modal
-      // @ts-ignore
+ 
       window.snap.pay(data.token, {
         onSuccess: async function (result: any) {
           console.log("Midtrans payment success data:", result);
@@ -92,16 +87,13 @@ export default function PremiumHubPage() {
             alert(`Gagal update database: ${error.message}`);
             return;
           }
-
-          // 2. CRITICAL FIX: Tell your custom hook state to pull the new data right now
+ 
           await refreshPremiumStatus();
-
-          // 3. Clear Next.js server cache layout
+ 
           router.refresh();
 
           alert("Pembayaran Sukses! Fitur premium aktif.");
-
-          // 2. Clear router data layout cache and force refresh
+ 
           router.refresh();
         },
         onPending: function () {
@@ -122,8 +114,7 @@ export default function PremiumHubPage() {
   };
 
   return (
-    <main className="max-w-4xl mx-auto mt-12 px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-      {/* Left Pitch Column */}
+    <main className="max-w-4xl mx-auto mt-12 px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-start"> 
       <div className="space-y-6 p-2">
         <div>
           <span className="text-xs bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold uppercase tracking-wider">
@@ -159,8 +150,7 @@ export default function PremiumHubPage() {
           </div>
         </div>
       </div>
-
-      {/* Right Invoice Column */}
+ 
       <div className="bg-background border border-foreground/10 rounded-3xl p-6 shadow-sm sticky top-6">
         <h3 className="text-lg font-bold mb-4">Detail Pembayaran</h3>
 

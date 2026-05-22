@@ -59,8 +59,7 @@ export default function CompactCarousel() {
           </div>
         );
       })}
-
-      {/* Slide Dots */}
+ 
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-40 flex gap-2">
         {CAROUSEL_IMAGES.map((_, index) => (
           <button

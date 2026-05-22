@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
-// 1. Keep your database or mock data here (or import it from a shared file)
+ 
 const RECIPE_DATABASE: Record<
   string, 
   { title: string; time: string; difficulty: string; image: string; ingredients: string[]; steps: string[] }
@@ -175,15 +174,12 @@ const RECIPE_DATABASE: Record<
     ]
   }
 };  
-
-// 2. The Page component automatically receives 'params' containing the URL slug
+ 
 export default async function RecipeDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  
-  // Find the recipe in our database matching the URL slug
+   
   const recipe = RECIPE_DATABASE[slug];
-
-  // If the user types a URL that doesn't exist (e.g., /recipes/fried-chicken), show a 404 page
+ 
   if (!recipe) {
     notFound();
   }
@@ -191,28 +187,24 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
   return (
     <main className="min-h-screen bg-background py-12 px-6">
       <div className="max-w-3xl mx-auto space-y-8">
-        
-        {/* Back navigation */}
+         
         <Link href="/" className="text-sm font-bold text-secondary hover:underline">
           ← Back to Home
         </Link>
-
-        {/* Dynamic Image & Badges */}
+ 
         <div className="relative aspect-video rounded-3xl overflow-hidden shadow-lg">
           <img src={recipe.image} alt={recipe.title} className="w-full h-full object-cover" />
           <div className="absolute top-4 left-4 bg-background/80 backdrop-blur-md text-foreground px-3 py-1 rounded-xl text-xs font-bold border border-foreground/5">
             ⏱️ {recipe.time} | 🔥 {recipe.difficulty}
           </div>
         </div>
-
-        {/* Dynamic Title */}
+ 
         <h1 className="text-3xl md:text-5xl font-black tracking-tight text-foreground leading-tight">
           {recipe.title}
         </h1>
 
         <hr className="border-foreground/10" />
-
-        {/* Dynamic Ingredients Section */}
+ 
         <div className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">Bahan-Bahan</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -225,8 +217,7 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ s
         </div>
 
         <hr className="border-foreground/10" />
-
-        {/* Dynamic Steps Section */}
+ 
         <div className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">Cara Memasak</h2>
           <ol className="space-y-4">

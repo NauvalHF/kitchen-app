@@ -12,11 +12,9 @@ export async function POST(request: Request) {
         { status: 500 },
       );
     }
-
-    // Convert Server Key to Base64 (Standard Midtrans Auth requirement)
+ 
     const tokenBase64 = Buffer.from(`${serverKey}:`).toString("base64");
-
-    // Hit the Sandbox API endpoint directly
+ 
     const response = await fetch(
       "https://app.sandbox.midtrans.com/snap/v1/transactions",
       {
@@ -33,8 +31,7 @@ export async function POST(request: Request) {
           },
           customer_details: {
             email: customerEmail,
-          },
-          // ADD THIS BLOCK:
+          }, 
           callbacks: {
             finish: "http://localhost:3000/premium/success", // Change to your real domain in production
             error: "http://localhost:3000/premium/failed",

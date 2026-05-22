@@ -12,11 +12,9 @@ export default function AuthPage() {
 
   const router = useRouter();
   const searchParams = useSearchParams();
-
-  // If they came from clicking "Buy", send them back to checkout. Otherwise, send to homepage "/"
+ 
   const redirectTo = searchParams.get("redirectTo") || "/";
-
-  // Clear messages when switching between Login and Register
+ 
   useEffect(() => {
     setMessage({ type: "", text: "" });
   }, [isRegistering]);
@@ -25,8 +23,7 @@ export default function AuthPage() {
     e.preventDefault();
     setLoading(true);
     setMessage({ type: "", text: "" });
-
-    // Sanitize values to prevent hidden string/object casting issues
+ 
     const cleanEmail = email.trim().toLowerCase();
     const cleanPassword = password;
 
@@ -39,8 +36,7 @@ export default function AuthPage() {
       return;
     }
 
-    if (isRegistering) {
-      // --- REGISTRATION LOGIC ---
+    if (isRegistering) { 
       const { data, error } = await supabase.auth.signUp({
         email: cleanEmail,
         password: cleanPassword,
@@ -72,8 +68,7 @@ export default function AuthPage() {
         });
         setLoading(false);
       }
-    } else {
-      // --- LOGIN LOGIC ---
+    } else { 
       const { error } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
         password: cleanPassword,
@@ -95,8 +90,7 @@ export default function AuthPage() {
   };
 
   return (
-    <main className="max-w-md mx-auto mt-16 p-6 bg-background border border-foreground/10 rounded-2xl shadow-sm">
-      {/* Tab Switcher Headers */}
+    <main className="max-w-md mx-auto mt-16 p-6 bg-background border border-foreground/10 rounded-2xl shadow-sm"> 
       <div className="flex border-b border-foreground/5 mb-6 text-sm">
         <button
           onClick={() => setIsRegistering(false)}
@@ -118,9 +112,7 @@ export default function AuthPage() {
         >
           Daftar Akun Baru
         </button>
-      </div>
-
-      {/* Dynamic Title Context */}
+      </div> 
       <div className="mb-6">
         <h2 className="text-xl font-bold">
           {isRegistering ? "Buat akun kuliner Anda" : "Selamat datang kembali"}
@@ -130,9 +122,7 @@ export default function AuthPage() {
             ? "Silahkan masuk terlebih dahulu untuk melanjutkan pembayaran premium."
             : "Akses menu dan kelola profil resep Anda."}
         </p>
-      </div>
-
-      {/* Alert Messaging Status */}
+      </div> 
       {message.text && (
         <div
           className={`p-3 rounded-xl text-xs font-medium mb-4 ${
@@ -143,9 +133,7 @@ export default function AuthPage() {
         >
           {message.text}
         </div>
-      )}
-
-      {/* Form Action */}
+      )} 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-xs font-bold text-foreground/60 mb-1.5">

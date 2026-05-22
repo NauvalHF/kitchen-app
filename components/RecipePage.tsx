@@ -9,15 +9,13 @@ export default function RecipeSection() {
 
   if (loading)
     return <div className="text-center py-20">Loading platform...</div>;
-
-  // Paywall Slice Logic
+ 
   const visibleRecipes = isPremium
     ? ALL_RECIPES.map((recipe) => ({ ...recipe, isPremium: false }))
     : ALL_RECIPES.slice(0, 6);
   console.log(visibleRecipes);
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
-      {/* Auth State Info Header */}
+    <section className="max-w-7xl mx-auto px-6 py-16"> 
       <div className="mb-6 p-4 bg-muted/30 rounded-xl flex justify-between items-center text-sm">
         <span>
           Status: {user ? `Logged in (${user.email})` : "Not logged in"}
@@ -26,15 +24,13 @@ export default function RecipeSection() {
           {isPremium ? "👑 Premium Member" : "🆓 Free Account"}
         </span>
       </div>
-
-      {/* Recipe Grid */}
+ 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {visibleRecipes.map((item) => (
           <RecipeCard isUserPremium={item.isPremium} key={item.id} recipe={item} />
         ))}
       </div>
-
-      {/* Bottom Premium Gated Box */}
+ 
       {!isPremium && (
         <div className="mt-12 p-8 bg-muted text-center rounded-2xl border border-foreground/5">
           <h3 className="text-xl font-bold">Buka Seluruh Resep Rahasia</h3>

@@ -1,4 +1,4 @@
-# Gym App / POS Platform - Premium Midtrans Integration
+# Recepies App - Premium Midtrans Integration
 
 A mobile-responsive web platform built with Next.js and Supabase, featuring an end-to-end payment system integrated with the Midtrans Snap API. This project demonstrates secure server-side transaction generation, custom React state tracking hooks, and cross-platform mobile checkout behaviors.
 

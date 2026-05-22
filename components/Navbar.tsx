@@ -11,8 +11,7 @@ export default function Navbar() {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  useEffect(() => {
-    // 1. Get the current logged-in user on mount
+  useEffect(() => { 
     const fetchUser = async () => {
       const {
         data: { user },
@@ -22,9 +21,7 @@ export default function Navbar() {
     };
 
     fetchUser();
-
-    // 2. Listen for auth changes (Login, Logout, Sign Up)
-    // This keeps the Navbar in sync instantly across pages
+ 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -43,13 +40,11 @@ export default function Navbar() {
   };
   return (
     <nav className="w-full bg-secondary border-b border-foreground/10 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-        {/* Logo */}
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4"> 
         <Link href="/" className="text-xl font-bold text-foreground">
           My Kitchen
         </Link>
-
-        {/* Links */}
+ 
         <div className="flex items-center gap-6">
           <Link
             href="#home"
@@ -76,8 +71,7 @@ export default function Navbar() {
             {loading ? (
               <span className="text-foreground/40 text-xs">Memuat...</span>
             ) : user ? (
-              <>
-                {/* Show user email (or metadata name if available) */}
+              <> 
                 <span className="font-medium text-foreground/80">
                   | Halo,{" "}
                   <strong className="text-foreground">
